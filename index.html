@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LatihUji — TOEFL & TOEIC</title>
+<meta name="description" content="Latihan TOEFL ITP, TOEFL iBT 2026, dan TOEIC: simulasi berwaktu, audio listening, pembahasan, kosakata, dan statistik. Bisa offline.">
+<meta name="theme-color" content="#d6334a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="LatihUji beranda">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="var(--red)"/><circle cx="13" cy="14" r="5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="27" cy="14" r="5" fill="#fff"/><circle cx="13" cy="27" r="5" fill="#fff"/><circle cx="27" cy="27" r="5" fill="none" stroke="#fff" stroke-width="2.4"/></svg>
+    <span><b>LatihUji</b><small>TOEFL · TOEIC</small></span>
+  </a>
+  <nav class="tabs" id="tabs">
+    <a href="#home" data-r="home">Beranda</a>
+    <a href="#itp" data-r="itp">TOEFL ITP</a>
+    <a href="#ibt" data-r="ibt">TOEFL iBT</a>
+    <a href="#toeic" data-r="toeic">TOEIC</a>
+    <a href="#review" data-r="review">Ulangi</a>
+    <a href="#vocab" data-r="vocab">Kosakata</a>
+    <a href="#grammar" data-r="grammar">Grammar</a>
+    <a href="#stats" data-r="stats">Statistik</a>
+    <a href="#settings" data-r="settings">Setelan</a>
+  </nav>
+</header>
+<main id="app"><p class="loading">Memuat LatihUji…</p></main>
+<nav class="bnav" id="bnav">
+  <a href="#home" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Beranda</a>
+  <a href="#tests" data-r="tests"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.8"/><circle cx="9" cy="15" r="1.8"/><path d="M13 9h4M13 15h4"/></svg>Ujian</a>
+  <a href="#review" data-r="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Ulangi</a>
+  <a href="#vocab" data-r="vocab"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>Kosakata</a>
+  <a href="#more" data-r="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>Lainnya</a>
+</nav>
+<div id="modal" class="modal" hidden></div>
+<script src="js/data/toefl-itp.js"></script>
+<script src="js/data/toefl-ibt.js"></script>
+<script src="js/data/toeic.js"></script>
+<script src="js/data/vocab-grammar.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/correct.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
