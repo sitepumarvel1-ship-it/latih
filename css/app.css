@@ -197,3 +197,10 @@ mark.er sup{font:700 10px var(--fn);color:var(--red);margin-left:1px}mark.er.sty
 .wk-list{padding-left:0;list-style:none;display:grid;gap:8px;margin:12px 0}.wk-list li{font-size:15px;line-height:1.5}.wk-list s{color:var(--red)}.wk-list b{color:var(--ok)}
 .wk-task{list-style:none;padding:0;display:grid;gap:6px;margin:0 0 10px}.wk-task li{font-size:15px}.wk-task li.ok{color:var(--ok)}.wk-task li.no{color:var(--red)}
 .li.pat .t span.tag{display:inline-block;margin:0 0 0 6px;font-size:12px;vertical-align:2px}
+/* ---- IELTS & Marlins v1.3 ---- */
+.gitem{padding:14px 0;border-bottom:1px dashed var(--rule)}.gitem:last-of-type{border-bottom:0}
+.gapq{line-height:2.1}.gapi{display:inline-block;width:auto;min-width:9em;max-width:100%;min-height:40px;padding:4px 10px;border:0;border-bottom:2.5px solid var(--red);border-radius:6px 6px 0 0;background:var(--red2);font:600 17px Archivo,system-ui,sans-serif}
+.gapi.ok{border-color:var(--ok);background:var(--okb)}.gapi.no{border-color:var(--red);text-decoration:line-through}
+.cue{border:2px solid var(--gr);border-radius:14px;padding:14px 18px;margin-bottom:14px;white-space:pre-wrap;font:17px/1.6 "Source Serif 4",Georgia,serif;background:var(--paper)}.cue .lab{display:block;font:700 12.5px var(--fn);color:var(--red);margin-bottom:6px}
+.chartbox{margin:0 0 14px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px}.chartbox figcaption{font-weight:700;font-size:14.5px;margin-bottom:6px}.chartbox svg{width:100%;height:auto;display:block}
+.tl div:nth-child(5){background:color-mix(in srgb,var(--gr) 70%,var(--red))}.tl div:nth-child(6){background:color-mix(in srgb,var(--gr) 85%,var(--bg));color:var(--grt)}

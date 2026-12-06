@@ -1,7 +1,7 @@
 {
-  "name": "LatihUji — TOEFL & TOEIC",
+  "name": "LatihUji — TOEFL, TOEIC, IELTS & Marlins",
   "short_name": "LatihUji",
-  "description": "Latihan TOEFL ITP, TOEFL iBT 2026, dan TOEIC dengan simulasi berwaktu dan pembahasan.",
+  "description": "Latihan TOEFL ITP, TOEFL iBT 2026, TOEIC, IELTS, dan Marlins dengan simulasi berwaktu dan pembahasan.",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",

@@ -168,6 +168,19 @@ window.KOREKSI = (function () {
       task.push({ ok: /\b(i (strongly )?(believe|think|agree|disagree|feel)|in my (opinion|view|experience)|i would argue|from my perspective)\b/i.test(text), msg: 'Nyatakan posisi Anda dengan jelas (I believe / In my opinion …).' });
       task.push({ ok: /\b(for example|for instance|in my experience|when i|such as)\b/i.test(text), msg: 'Sertakan contoh konkret atau pengalaman pribadi.' });
     }
+    if (opt.kind === 'essay') {
+      const paras = text.split(/\n\s*\n/).filter(p => p.trim()).length;
+      task.push({ ok: /\b(i (strongly )?(believe|think|agree|disagree|feel)|in my (opinion|view)|this essay will|i would argue|personally)\b/i.test(text), msg: 'Posisi/opini Anda jelas (Task 2 selalu meminta jawaban yang tegas).' });
+      task.push({ ok: paras >= 4, msg: `Struktur paragraf: ${paras} paragraf (ideal 4–5: pendahuluan, 2–3 isi, kesimpulan).` });
+      task.push({ ok: /\b(in conclusion|to conclude|to sum up|in summary|overall,)/i.test(text), msg: 'Ada paragraf kesimpulan (In conclusion…).' });
+      task.push({ ok: /\b(for example|for instance|such as|in my experience)\b/i.test(text), msg: 'Ada contoh spesifik untuk mendukung argumen.' });
+    }
+    if (opt.kind === 'report') {
+      task.push({ ok: /\b(overall|in general|it is clear that|generally)\b/i.test(text), msg: 'Ada overview tren utama (Overall, …) — wajib untuk band 6+.' });
+      task.push({ ok: (text.match(/\d+(\.\d+)?/g) || []).length >= 4, msg: 'Data angka disebut untuk mendukung deskripsi (minimal beberapa angka kunci).' });
+      task.push({ ok: /\b(while|whereas|compared|than|in contrast|by contrast|respectively|similarly)\b/i.test(text), msg: 'Ada perbandingan (while, whereas, compared with, than).' });
+      task.push({ ok: !/\b(i think|i believe|in my opinion|i feel)\b/i.test(text), msg: 'Tanpa opini pribadi — Task 1 hanya melaporkan data.' });
+    }
     const tr = new Set((text.match(TRANS) || []).map(x => x.toLowerCase()));
     if (wc >= 30) task.push({ ok: tr.size >= 2, msg: `Kata penghubung: ${tr.size ? [...tr].join(', ') : 'belum ada'}.` + (tr.size < 2 ? ' Tambahkan "however", "for example", "therefore".' : '') });
 
@@ -285,7 +298,21 @@ window.KOREKSI = (function () {
     'word choice':'Countable → number/many/few; uncountable → amount/much/little.',
     'verb form':'had/has/have + V3; modal + V1; be + V-ing/V3.',
     'subject':'Kalimat bahasa Inggris wajib punya subjek — gunakan dummy subject "It" atau "There" bila perlu.',
-    'voice':'Subjek dikenai tindakan → pasif (be + V3); subjek melakukan → aktif.'
+    'voice':'Subjek dikenai tindakan → pasif (be + V3); subjek melakukan → aktif.',
+    'form':'Isian formulir: perhatikan ejaan nama yang dieja huruf per huruf, format tanggal/angka, dan batas kata. Pembicara sering mengoreksi diri — tulis informasi TERAKHIR.',
+    'note':'Isian catatan kuliah: prediksi jenis kata (benda/angka/sifat) sebelum audio; jawaban muncul berurutan sesuai catatan.',
+    'sentence':'Lengkapi kalimat dengan kata PERSIS dari teks dan patuhi batas kata. Pastikan kalimat hasilnya benar secara tata bahasa.',
+    'summary':'Ringkasan: cari bagian teks yang diparafrasekan ringkasan, lalu ambil kata yang cocok secara makna dan tata bahasa.',
+    'tfng':'TRUE = teks menyatakan hal yang sama; FALSE = teks menyatakan kebalikannya; NOT GIVEN = teks tidak membahasnya. Waspadai kata mutlak (all, never, always).',
+    'heading':'Baca kalimat pertama dan terakhir paragraf untuk ide utama. Judul harus mencakup seluruh paragraf, bukan satu detail.',
+    'tense':'Cari penanda waktu: now → continuous; yesterday/ago → past simple; for/since → present perfect; by the time … → perfect.',
+    'modal':'mustn\'t = dilarang; don\'t have to/needn\'t = tidak wajib; should = sebaiknya; must = wajib.',
+    'question':'What = benda/nama; Which = pilihan terbatas; How many = terhitung; How much = tak terhitung/harga; Whose = kepemilikan.',
+    'quantifier':'many/few = terhitung; much/little = tak terhitung; some (positif), any (negatif & tanya).',
+    'maritime':'Hafalkan bagian kapal & posisi: bow/stern, port/starboard, forward/aft, bridge, galley, hold, keel.',
+    'smcp':'Pelajari IMO Standard Marine Communication Phrases: Mayday (distress), PAN-PAN (urgency), Sécurité (safety); jawaban SMCP mengulang informasi untuk konfirmasi.',
+    'sounds':'Latih pasangan minimal: ship/sheep, full/fool, thirteen/thirty. Bunyi panjang /iː/ dan tekanan suku kata adalah kuncinya.',
+    'numbers':'Dengarkan unit (hrs, degrees, %, €) dan pola angka: haluan dibaca digit per digit (two-one-five = 215); "fourteen fifty" bisa berarti 14.50 atau 14:50 tergantung konteks.'
   };
   const tip = t => TIP[t] || 'Baca ulang pembahasan, lalu kerjakan ulang soal sejenis tanpa melihat kunci.';
   return { check, render, mcq, speech, tip, esc };

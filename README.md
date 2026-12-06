@@ -1,8 +1,8 @@
-# LatihUji — Latihan TOEFL & TOEIC
+# LatihUji — Latihan TOEFL, TOEIC, IELTS & Marlins
 
-Aplikasi web (PWA) untuk latihan **TOEFL ITP**, **TOEFL iBT format 2026**, dan **TOEIC Listening & Reading** dengan simulasi yang meniru ujian aslinya. Tanpa server, tanpa akun, tanpa build step — cukup HTML, CSS, dan JavaScript biasa sehingga bisa langsung dipasang di **GitHub Pages** dan dipakai offline.
+Aplikasi web (PWA) untuk latihan **TOEFL ITP**, **TOEFL iBT format 2026**, **TOEIC Listening & Reading**, **IELTS Academic**, dan **Marlins English Test for Seafarers** dengan simulasi yang meniru ujian aslinya. Tanpa server, tanpa akun, tanpa build step — cukup HTML, CSS, dan JavaScript biasa sehingga bisa langsung dipasang di **GitHub Pages** dan dipakai offline.
 
-> TOEFL® dan TOEIC® adalah merek dagang terdaftar ETS. Proyek ini independen, tidak berafiliasi dengan ETS. Semua soal ditulis orisinal; skor adalah estimasi.
+> TOEFL® dan TOEIC® adalah merek dagang ETS; IELTS™ milik British Council, IDP, dan Cambridge University Press & Assessment; Marlins™ milik Marlins Ltd. Proyek ini independen dan tidak berafiliasi dengan pihak mana pun. Semua soal ditulis orisinal; skor adalah estimasi.
 
 ## Fitur
 
@@ -14,6 +14,8 @@ Aplikasi web (PWA) untuk latihan **TOEFL ITP**, **TOEFL iBT format 2026**, dan *
 | Latihan per bagian & per part | Umpan balik langsung, pembahasan berbahasa Indonesia, transkrip audio, putar ulang |
 | Format TOEFL ITP | Listening Part A/B/C, Structure, Written Expression (bagian bergaris bawah A–D), Reading |
 | Format TOEFL iBT 2026 | Complete the Words, Read in Daily Life, Academic Passage, Listen and Choose a Response, Conversation, Announcement, Academic Talk, Build a Sentence, Write an Email, Academic Discussion, Listen and Repeat (pengenalan suara), Take an Interview (rekam jawaban) |
+| Format IELTS Academic | Listening 4 part (isian formulir/catatan diketik, pilihan ganda), Reading 3 teks (True/False/Not Given, matching headings, sentence & summary completion), Writing Task 1 dengan grafik + Task 2 esai, Speaking Part 1–3 (cue card: persiapan 1 menit + bicara 2 menit); skor band 0–9 memakai tabel konversi raw→band |
+| Format Marlins | Listening (audio boleh diputar 2×), Grammar, Vocabulary maritim & SMCP, Pronunciation (bedakan bunyi), Reading (lengkapi teks), Time & Numbers (ketik angka); skor persentase |
 | Format TOEIC | Part 1 (ilustrasi foto), Part 2–4, Part 5, Part 6 (termasuk sisip kalimat), Part 7 (single & double passage) |
 | Estimasi skor | ITP 310–677, TOEIC 10–990, iBT band 1–6, plus perkiraan level CEFR |
 | Analisis kelemahan | Akurasi per keterampilan (subject-verb agreement, inferensi, idiom, dll.) |
@@ -33,7 +35,7 @@ Aplikasi web (PWA) untuk latihan **TOEFL ITP**, **TOEFL iBT format 2026**, dan *
 | Lanjutkan sesi | Sesi yang belum selesai tersimpan dan bisa dilanjutkan |
 | Cadangan data | Ekspor/impor JSON untuk pindah perangkat |
 
-Referensi desain fitur: aplikasi latihan seperti Magoosh TOEFL, BestMyTest, TST Prep, aplikasi TOEIC mock test (mode serius berwaktu, review setelah tes, analitik kelemahan), dan deskripsi format resmi ETS.
+Referensi desain fitur: Magoosh, BestMyTest, TST Prep, aplikasi mock test TOEIC, IELTS Prep App (British Council), IELTS Liz/IELTS Simon (struktur esai & band descriptor), Cambridge practice tests, dan contoh soal Marlins Online — mode simulasi berwaktu, review setelah tes, analitik kelemahan, kalkulator band, cue card dengan timer, serta format resmi tiap penyelenggara.
 
 ## Pasang di GitHub Pages
 
@@ -75,6 +77,8 @@ Semua soal ada di `js/data/`. Contoh satu soal Structure:
   t:'voice'                   // tag keterampilan (lihat TB.tags di vocab-grammar.js)
 }] }
 ```
+- **Isian (IELTS/Marlins)**: grup `kind:'gap'`, tiap item `ans:['jawaban','variasi lain']`.
+- **Banyak soal satu layar**: beri `grouped: true` pada section (dipakai IELTS Listening/Reading).
 - **Listening**: tambahkan `audio:[['W','teks wanita'],['M','teks pria'],['N','narator']]`. Audio dibacakan oleh suara bawaan perangkat (Web Speech API), jadi tidak perlu file MP3.
 - **Written Expression**: tandai empat bagian dengan `[[kata|A]] … [[kata|D]]`.
 - **Complete the Words**: tulis `{{awalan|sisa}}`, misalnya `{{bet|ween}}`.
@@ -94,7 +98,7 @@ css/app.css           tampilan (terang & gelap otomatis)
 js/app.js             mesin: runner ujian, audio, skor, statistik, kosakata
 js/scenes.js          ilustrasi foto TOEIC Part 1 (SVG)
 js/correct.js         mesin koreksi: pemeriksa tulisan, koreksi kalimat, diff ucapan, strategi
-js/data/*.js          bank soal, kosakata, materi grammar
+js/data/*.js          bank soal (toefl-itp, toefl-ibt, toeic, ielts, marlins), kosakata, materi grammar
 sw.js, manifest.webmanifest, icons/   PWA
 tools/validate.js     validasi bank soal (dipakai juga oleh workflow)
 ```

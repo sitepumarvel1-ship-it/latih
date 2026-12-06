@@ -147,5 +147,7 @@ TB.tags = {
   'idiom':'Idiom','suggestion':'Saran','photo':'Foto','wh':'WH-question','offer':'Tawaran','tag':'Tag question','choice':'Pertanyaan pilihan',
   'statement':'Pernyataan','indirect':'Respons tidak langsung','request':'Permintaan','next action':'Tindakan berikut','implication':'Implikasi',
   'location':'Lokasi','audience':'Pendengar','sequence':'Urutan','sentence insertion':'Sisip kalimat','transition':'Transisi','intent':'Maksud penulis',
-  'cross-reference':'Lintas teks','calculation':'Hitungan','response':'Pilih respons','ctw':'Complete the Words','bas':'Build a Sentence','vocab':'Kosakata'
+  'cross-reference':'Lintas teks','calculation':'Hitungan','response':'Pilih respons','ctw':'Complete the Words','bas':'Build a Sentence','vocab':'Kosakata',
+  'form':'Isian formulir','note':'Isian catatan','sentence':'Lengkapi kalimat','summary':'Lengkapi ringkasan','tfng':'True/False/Not Given','heading':'Matching headings',
+  'tense':'Tenses','modal':'Modal','question':'Bentuk pertanyaan','quantifier':'Quantifier','maritime':'Kosakata maritim','smcp':'SMCP','sounds':'Bunyi & pengucapan','numbers':'Waktu & angka'
 };
