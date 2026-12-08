@@ -653,7 +653,7 @@ function examCard(k) {
     <p class="small" style="margin:0">${count(k)} item di bank soal · rentang ${sc.range}</p>
     <div class="row"><a class="btn pri sm" href="#${k}">Buka</a><button class="btn sm" data-act="go" data-b="diag" data-ex="${k}">Tes diagnostik</button></div></div>`;
 }
-const foot = `<p class="foot">LatihUji adalah aplikasi latihan independen. TOEFL® dan TOEIC® adalah merek dagang terdaftar ETS; aplikasi ini tidak berafiliasi atau disetujui ETS. Semua soal ditulis orisinal untuk latihan dan skor bersifat estimasi.</p>`;
+const foot = `<p class="foot">LatihUji adalah aplikasi latihan independen. TOEFL® & TOEIC® merek dagang ETS; IELTS™ milik British Council, IDP & Cambridge; Marlins™ milik Marlins Ltd. Aplikasi ini tidak berafiliasi dengan pihak mana pun. Semua soal ditulis orisinal untuk latihan dan skor bersifat estimasi. <b>Versi 1.3.1</b> — TOEFL ITP, TOEFL iBT, TOEIC, IELTS, Marlins.</p>`;
 
 const ring = (v, goal) => { const C = 2 * Math.PI * 52, p = Math.min(1, goal ? v / goal : 0);
   return `<div class="ring ${p >= 1 ? 'done' : ''}" role="img" aria-label="${v} dari ${goal} soal hari ini"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - p)}"/></svg><div class="c"><b>${v}</b><span>/${goal} soal<br>hari ini</span></div></div>`; };
@@ -673,14 +673,15 @@ const V = {};
 V.hasil = () => { const s = LAST || (S.sessions || []).slice(-1)[0]; if (!s) return V.home(); LAST = s; renderResult(s); };
 V.home = () => {
   const today = S.days[ymd()] || 0, rec = S.recent.length ? S.recent : ['B','D','A','C','B','A','D','C'];
-  const sheet = rec.slice(-8).map((x, i) => `<div class="r"><span class="no">${i+1}</span>${L.map(l => `<span class="b ${l === x ? 'f' : ''}" style="animation-delay:${i*90}ms">${l}</span>`).join('')}</div>`).join('');
+  const sheet = rec.slice(-8).map((x, i) => `<div class="r"><span class="no">${i+1}</span>${L.slice(0, 4).map(l => `<span class="b ${l === x ? 'f' : ''}" style="animation-delay:${i*90}ms">${l}</span>`).join('')}</div>`).join('');
   app.innerHTML = `
   ${R && !R.done ? `<div class="card" style="border-color:var(--red);margin-bottom:18px"><div class="row"><div class="sp"><b>Sesi belum selesai:</b> ${esc(R.title)}<div class="small">Soal ${R.qi+1} dari ${R.secs[R.si].uids.length}, bagian ${R.si+1}/${R.secs.length}</div></div><button class="btn pri" data-act="resume">Lanjutkan</button><button class="btn" data-act="discard">Buang</button></div></div>` : ''}
   <section class="hero">
-    <div><h1>Latihan TOEFL & TOEIC seperti ujian sebenarnya</h1>
-      <p class="lead">Simulasi berwaktu per bagian, listening dengan audio sekali putar, pembahasan berbahasa Indonesia, kosakata berulang, dan estimasi skor.</p>
+    <div><h1>Latihan TOEFL, TOEIC, IELTS & Marlins seperti ujian sebenarnya</h1>
+      <p class="lead">Simulasi berwaktu per bagian, listening seperti tes asli, pembahasan berbahasa Indonesia, kosakata berulang, dan estimasi skor.</p>
       <div class="today">${ring(today, S.set.goal)}<div class="stats3"><div class="stat"><b class="n">${streak()}</b><span>hari beruntun</span></div><div class="stat"><b class="n">${dueMistakes().length}</b><span>soal perlu diulang</span></div><div class="stat"><b class="n">${vDue().length}</b><span>kosakata jatuh tempo</span></div></div></div>
-      <div class="row mt"><button class="btn pri" data-act="go" data-b="quick">Latihan cepat 10 soal</button><a class="btn" href="#review">Ulangi kesalahan</a></div></div>
+      <div class="row mt"><button class="btn pri" data-act="go" data-b="quick">Latihan cepat 10 soal</button><a class="btn" href="#review">Ulangi kesalahan</a></div>
+      <nav class="xchips" aria-label="Pilih ujian">${EXK.map(k => `<a href="#${k}">${esc(EX[k].name)}</a>`).join('')}</nav></div>
     <div class="sheet" aria-label="Lembar jawaban: jawaban terakhir Anda"><h3><span>LEMBAR JAWABAN</span><span>${S.recent.length ? 'jawaban terakhir' : 'contoh'}</span></h3>${sheet}</div>
   </section>
   <div class="sechead"><h2>Pilih ujian</h2><span class="small">Skor dan target</span></div>
@@ -831,7 +832,7 @@ V.settings = () => {
     <div class="row"><button class="btn sm" data-act="exp">Unduh cadangan</button><button class="btn sm" data-act="expc">Salin data</button><label class="btn sm">Impor file<input type="file" id="impF" accept=".json,application/json" hidden></label></div>
     <textarea id="impT" placeholder="…atau tempel data cadangan di sini" style="min-height:90px;margin-top:12px"></textarea><button class="btn sm mt" data-act="imp">Impor dari teks</button>
     <hr style="border:0;border-top:1px solid var(--rule);margin:18px 0"><button class="btn sm" data-act="reset" style="color:var(--red)">Hapus semua data</button></div>
-  <div class="card"><h3>Tentang</h3><p class="small">LatihUji v1.3 · ${ALL.length} item soal · ${TB.vocab.length} kosakata · ${TB.grammar.length} topik grammar. Bisa dipasang sebagai aplikasi (PWA) dan dipakai offline setelah dibuka sekali di GitHub Pages.</p><p class="small">Tambah soal sendiri dengan mengedit file di <code>js/data/</code> — panduan ada di README.</p></div>
+  <div class="card"><h3>Tentang</h3><p class="small">LatihUji v1.3.1 · ${ALL.length} item soal · ${TB.vocab.length} kosakata · ${TB.grammar.length} topik grammar. Bisa dipasang sebagai aplikasi (PWA) dan dipakai offline setelah dibuka sekali di GitHub Pages.</p><p class="small">Tambah soal sendiri dengan mengedit file di <code>js/data/</code> — panduan ada di README.</p></div>
   </div>${foot}`;
   const bind = (id, fn, ev = 'change') => $(id)?.addEventListener(ev, e => { fn(e.target); save(); });
   bind('#sAcc', t => S.set.accent = t.value); bind('#sVW', t => S.set.vW = t.value); bind('#sVM', t => S.set.vM = t.value); bind('#sVN', t => S.set.vN = t.value);
@@ -933,5 +934,12 @@ window.addEventListener('pagehide', () => persist());
 route();
 
 /* PWA: service worker hanya di GitHub Pages / https biasa (diabaikan di dalam frame) */
-try { if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e) {}
+try {
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+    const hadCtl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(() => {});
+    // versi baru aktif → muat ulang sekali agar langsung tampil (tidak saat pemasangan pertama)
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl && !reloaded) { reloaded = true; location.reload(); } });
+  }
+} catch(e) {}
 }

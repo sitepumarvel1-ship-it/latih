@@ -161,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .exam:hover{border-color:var(--line);transform:translateY(-2px)}.exam{transition:transform .2s,border-color .2s}
 .tl{display:flex;gap:4px;margin:18px 0 6px;border-radius:12px;overflow:hidden}.tl div{padding:12px 12px 10px;background:var(--red);color:var(--onc);min-width:0}
 .tl div:nth-child(2){background:color-mix(in srgb,var(--red) 72%,var(--gr))}.tl div:nth-child(3){background:color-mix(in srgb,var(--red) 45%,var(--gr))}.tl div:nth-child(4){background:var(--gr);color:var(--grt)}
-.tl b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl span{font:600 12.5px var(--fn);opacity:.9;white-space:nowrap}
+.tl b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl span{display:block;font:600 12.5px var(--fn);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:600px){.tl{flex-direction:column}.tl div{flex:auto!important}}
 .gauge{position:relative;max-width:340px}.gauge svg{width:100%;display:block}.gauge .v{position:absolute;left:0;right:0;bottom:12%;text-align:center}
 .gauge .v b{display:block;font:800 clamp(42px,8vw,60px)/.9 var(--fn);color:var(--red)}.gauge .v span{font-size:14px;color:var(--mute)}
@@ -204,3 +204,4 @@ mark.er sup{font:700 10px var(--fn);color:var(--red);margin-left:1px}mark.er.sty
 .cue{border:2px solid var(--gr);border-radius:14px;padding:14px 18px;margin-bottom:14px;white-space:pre-wrap;font:17px/1.6 "Source Serif 4",Georgia,serif;background:var(--paper)}.cue .lab{display:block;font:700 12.5px var(--fn);color:var(--red);margin-bottom:6px}
 .chartbox{margin:0 0 14px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px}.chartbox figcaption{font-weight:700;font-size:14.5px;margin-bottom:6px}.chartbox svg{width:100%;height:auto;display:block}
 .tl div:nth-child(5){background:color-mix(in srgb,var(--gr) 70%,var(--red))}.tl div:nth-child(6){background:color-mix(in srgb,var(--gr) 85%,var(--bg));color:var(--grt)}
+.xchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.xchips a{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border-radius:99px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:650;font-size:14.5px}.xchips a:hover{border-color:var(--red);color:var(--red)}
